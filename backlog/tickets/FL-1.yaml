@@ -1,0 +1,16 @@
+id: FL-1
+phase: P2
+epic: Import Linnake R0
+story: As Freddie, I want Linnake's R0 stories imported with touches and risk filled in, so that the factory
+  has real work.
+acceptance_criteria:
+- Given the R0 rows, when imported, then 0a-1 to 0a-5 are ready tickets with dependencies
+size: XS
+points: 1
+depends_on:
+- S0-2
+touches: []
+risk: null
+private: false
+role_hint: builder
+maturity: L1

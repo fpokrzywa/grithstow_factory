@@ -1,0 +1,16 @@
+id: V1-2
+phase: P4
+epic: Risk tiers + auto-merge
+story: As Freddie, I want LOW-risk PRs auto-merged after gates and one cross-model pass, with revert tracking,
+  so that I only see MEDIUM and HIGH.
+acceptance_criteria:
+- Given a docs-only PR, when gated, then it merges itself; given a schema change, then it waits for me
+size: L
+points: 5
+depends_on:
+- V1-1
+touches: []
+risk: null
+private: false
+role_hint: builder
+maturity: L2

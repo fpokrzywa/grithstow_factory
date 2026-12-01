@@ -1,0 +1,16 @@
+id: V1-7
+phase: P4
+epic: Maturity gates
+story: As Freddie, I want L0–L3 gate profiles and promotion jobs, so that each story runs the right gates
+  and promotions are explicit.
+acceptance_criteria:
+- Given an L1 story, when gated, then only L1 gates run; a promotion job lists the gaps
+size: L
+points: 5
+depends_on:
+- V1-2
+touches: []
+risk: null
+private: false
+role_hint: builder
+maturity: L2

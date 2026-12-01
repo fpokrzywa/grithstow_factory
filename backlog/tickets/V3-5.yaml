@@ -1,0 +1,16 @@
+id: V3-5
+phase: P6
+epic: Preview sandboxes
+story: As Freddie, I want a live preview per branch (container-use on the Spark or E2B), so that I can
+  click through changes before merge.
+acceptance_criteria:
+- Given a PR, when built, then its preview URL is in the PR
+size: L
+points: 5
+depends_on:
+- V3-3
+touches: []
+risk: null
+private: false
+role_hint: builder
+maturity: L1

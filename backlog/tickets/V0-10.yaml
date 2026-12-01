@@ -1,0 +1,16 @@
+id: V0-10
+phase: P3
+epic: GPU lease
+story: As a project like Linnake, I want a GPU lease that drains local lanes during training or eval windows,
+  so that factory models and product training never collide.
+acceptance_criteria:
+- Given a lease, when granted, then local lanes finish in-flight work and stop admitting
+size: M
+points: 3
+depends_on:
+- V0-4
+touches: []
+risk: null
+private: false
+role_hint: builder
+maturity: L1

@@ -1,0 +1,16 @@
+id: V1-5
+phase: P4
+epic: ML eval QA template
+story: As an ML project, I want a GPU-window eval job (tiny fixed-seed run, regression checks), so that
+  model code is tested like any code.
+acceptance_criteria:
+- Given a training change, when gated, then the eval job runs inside a lease
+size: M
+points: 3
+depends_on:
+- V0-10
+touches: []
+risk: null
+private: false
+role_hint: builder
+maturity: L2

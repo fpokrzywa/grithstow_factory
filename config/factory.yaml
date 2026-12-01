@@ -1,0 +1,17 @@
+work_root: S:/grithstow/work
+projects:
+  grithstow_factory:
+    repo: S:/Development_2026/grithstow_factory
+    base_ref: phase/p1
+    github_repo: fpokrzywa/grithstow_factory
+  linnake:
+    repo: S:/grithstow/repos/linnake
+    base_ref: main
+    github_repo: fpokrzywa/linnake
+
+claude_tools:
+  - Read
+  - Glob
+  - Grep
+  - Edit
+  - Write

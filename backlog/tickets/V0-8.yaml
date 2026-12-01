@@ -1,0 +1,17 @@
+id: V0-8
+phase: P3
+epic: Cost ledger
+story: As Freddie, I want per-story token and dollar cost, plan usage and cap alerts, so that spend never
+  surprises me.
+acceptance_criteria:
+- Given usage past 80% of a cap, when checked, then the digest flags it and the router turns strictly
+  local
+size: M
+points: 3
+depends_on:
+- V0-4
+touches: []
+risk: null
+private: false
+role_hint: builder
+maturity: L1

@@ -1,0 +1,16 @@
+id: V0-2
+phase: P3
+epic: Local adapter
+story: As the orchestrator, I want a local agent adapter (Codex CLI or OpenHands pointed at SGLang) behind
+  run(agent, worktree, prompt), so that local builds are a drop-in lane.
+acceptance_criteria:
+- Given an S-size ticket, when routed local, then it builds in its worktree
+size: M
+points: 3
+depends_on:
+- V0-1
+touches: []
+risk: null
+private: false
+role_hint: builder
+maturity: L1

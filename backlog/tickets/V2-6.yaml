@@ -1,0 +1,16 @@
+id: V2-6
+phase: P5
+epic: Cross-project dashboard
+story: As Freddie, I want one dashboard across projects, so that I see all apps' progress and spend in
+  one place.
+acceptance_criteria:
+- Given two projects, when opened, then both show throughput and cost
+size: M
+points: 3
+depends_on:
+- V2-2
+touches: []
+risk: null
+private: false
+role_hint: builder
+maturity: L2

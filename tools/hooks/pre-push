@@ -1,0 +1,195 @@
+#!/bin/sh
+# Pre-push guard (AGENTS.md rules 3, 4 and 7).
+#
+# Git runs it as `pre-push <remote name> <remote URL>` and feeds one line per ref being
+# pushed on stdin:
+#   <local ref> <local sha> <remote ref> <remote sha>
+#
+# The URL decides what may be pushed; the remote name is ignored, because anyone can
+# name a remote anything:
+#   github.com/fpokrzywa/grithstow_factory   story/<ID> and phase/pN branches
+#   github.com/fpokrzywa/linnake             story/<ID> branches only
+#   an absolute local path                   story/<ID> and phase/pN branches
+#   anything else, fpokrzywa/modelforge included, or a URL this cannot parse: nothing
+#
+# A GitHub URL is accepted only for the project this repository belongs to: the one line
+# of the file grithstow-project next to this hook, which install.sh writes (--project).
+# No record, or any other content, refuses every URL.
+#
+# Everything else is refused for the whole push: main (however it is spelled), any
+# other branch, tags, and every deletion. `--all` and `--mirror` are refused as soon
+# as they include a refused ref, which they do whenever main exists locally.
+#
+# Only programs of the operating system run here, whatever PATH git was started with: a
+# helper of the checkout must not decide about a push.
+unset -f command echo printf read tr uname unset 2>/dev/null
+unset ENV BASH_ENV CDPATH IFS
+PATH=/usr/bin:/bin
+LC_ALL=C
+export PATH LC_ALL
+
+refused=0
+
+refuse() {
+  echo "pre-push: refused: $1" >&2
+  refused=1
+}
+
+# github_repo <url>: prints "owner/repo" in lower case for an https, ssh or scp-style
+# URL of github.com; prints nothing for any other URL.
+github_repo() {
+  text="$(printf '%s' "$1" | tr '[:upper:]' '[:lower:]')"
+  case "$text" in
+    https://*)
+      rest="${text#https://}"
+      port=443
+      ;;
+    ssh://*)
+      rest="${text#ssh://}"
+      port=22
+      ;;
+    *://* | *::*)
+      return
+      ;;
+    *:*)
+      # scp style: [user@]host:path, with no slash before the colon
+      case "${text%%:*}" in
+        */*) return ;;
+      esac
+      rest="${text%%:*}/${text#*:}"
+      port=none
+      ;;
+    *)
+      return
+      ;;
+  esac
+  case "$rest" in
+    */*) ;;
+    *) return ;;
+  esac
+  host="${rest%%/*}"
+  path="${rest#*/}"
+  host="${host##*@}" # userinfo ends at the last @ before the path
+  if [ "$port" != none ]; then
+    host="${host%":$port"}" # only the scheme's own port is the same server
+  elif [ "${path#/}" != "$path" ]; then
+    path="${path#/}" # host:/owner/repo is host:owner/repo
+  fi
+  [ "$host" = github.com ] || return
+  while [ "${path%/}" != "$path" ]; do
+    path="${path%/}"
+  done
+  path="${path%.git}"
+  case "$path" in
+    */*/* | /* | */) return ;;
+    */*) printf '%s' "$path" ;;
+  esac
+}
+
+# is_local_path <url>: an absolute path of this machine (no network share).
+is_local_path() {
+  case "$1" in
+    //* | '\\'*) return 1 ;;
+    /*) return 0 ;;
+    [A-Za-z]:[\\/]*)
+      case "$(uname -s 2>/dev/null)" in
+        MINGW* | MSYS* | CYGWIN*) return 0 ;;
+      esac
+      ;;
+  esac
+  return 1
+}
+
+# own_project: prints the recorded project; nothing unless the record is a plain file of
+# exactly one line.
+own_project() {
+  record="${0%[\\/]*}"
+  [ "$record" != "$0" ] || record=.
+  record="$record/grithstow-project"
+  [ -f "$record" ] && [ ! -L "$record" ] || return
+  {
+    IFS= read -r project || [ -n "$project" ] || return
+    if IFS= read -r more || [ -n "$more" ]; then
+      return
+    fi
+  } <"$record" || return
+  printf '%s' "$project"
+}
+
+url="${2:-}"
+allow="" # what this destination accepts: "", "story" or "story phase"
+if [ -z "$url" ]; then
+  refuse "git gave no remote URL"
+elif is_local_path "$url"; then
+  allow="story phase"
+else
+  repo=""
+  case "$url" in
+    *[!A-Za-z0-9._:/@~-]*) ;; # %-escapes, spaces, quotes, newlines: not parsed
+    *) repo="$(github_repo "$url")" ;;
+  esac
+  case "$repo" in
+    fpokrzywa/grithstow_factory) allow="story phase" ;;
+    fpokrzywa/linnake) allow="story" ;;
+  esac
+  if [ -z "$allow" ]; then
+    refuse "this remote URL may not be pushed to"
+  elif [ "$(own_project)" != "$repo" ]; then
+    allow=""
+    refuse "this repository is not recorded as the project of that remote URL"
+  fi
+fi
+
+# is_story <ref> and is_phase <ref>: the two kinds of branch that may ever be pushed.
+is_story() {
+  case "$1" in
+    refs/heads/story/*) ;;
+    *) return 1 ;;
+  esac
+  case "${1#refs/heads/story/}" in
+    "" | [!A-Za-z0-9]* | *[!A-Za-z0-9._-]*) return 1 ;;
+  esac
+}
+
+is_phase() {
+  case "$1" in
+    refs/heads/phase/p*) ;;
+    *) return 1 ;;
+  esac
+  case "${1#refs/heads/phase/p}" in
+    "" | *[!0-9]*) return 1 ;;
+  esac
+}
+
+while read -r local_ref local_sha remote_ref _remote_sha || [ -n "${local_ref:-}" ]; do
+  case "$local_sha" in
+    *[!0]*) ;;
+    *)
+      refuse "deleting $remote_ref is not allowed"
+      continue
+      ;;
+  esac
+  if [ "$local_ref" = "(delete)" ]; then
+    refuse "deleting $remote_ref is not allowed"
+    continue
+  fi
+  case "$remote_ref" in
+    *..* | *.lock | *//*)
+      refuse "$remote_ref has an unsafe name"
+      continue
+      ;;
+  esac
+  case "$allow" in
+    story*) is_story "$remote_ref" && continue ;;
+  esac
+  case "$allow" in
+    *phase) is_phase "$remote_ref" && continue ;;
+  esac
+  refuse "$remote_ref is not a branch this remote accepts"
+done
+
+if [ "$refused" -ne 0 ]; then
+  echo "pre-push: nothing was pushed. Only story and phase branches may be pushed, and only to their own repository; main is Freddie's." >&2
+  exit 1
+fi
+exit 0

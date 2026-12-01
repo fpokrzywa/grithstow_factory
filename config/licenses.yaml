@@ -1,0 +1,42 @@
+# config/licenses.yaml: license allow-list and per-package overrides (S0-1).
+# Matching is casefolded with spaces, "-", "_" and "." removed, so "MIT License" and
+# "mit-license" are the same entry. An SPDX "OR" needs one allowed atom, "AND" needs all.
+# Non-commercial licenses are caught first, from the forbidden_licenses patterns in
+# config/denylist.yaml. LGPL is not listed: it is allowed only as a separate tool.
+allowed:
+  - MIT
+  - MIT License
+  - MIT-0
+  - Apache-2.0
+  - Apache 2.0
+  - Apache License 2.0
+  - Apache License, Version 2.0
+  - Apache Software License
+  - BSD
+  - BSD License
+  - BSD-2-Clause
+  - BSD-3-Clause
+  - 0BSD
+  - ISC
+  - ISC License (ISCL)
+  - MPL-2.0
+  - Mozilla Public License 2.0 (MPL 2.0)
+  - PSF-2.0
+  - Python-2.0
+  - Python Software Foundation License
+
+# One reviewed entry pins name, version, SPDX id, registry and artifact digests. It decides for a package whose
+# installed metadata is missing or wrong, and for a locked package that is not installed
+# because its uv.lock marker excludes the running platform. It never excuses a package
+# that is active here and not installed, or metadata that says non-commercial. A reviewer
+# checks each one by hand against the license text.
+overrides:
+  # 2026-11-24: LICENSE.txt of the 0.4.6 wheel is the 3-clause BSD text. Locked only for
+  # Windows (a pytest dependency), so it is not installed on the Linux CI runner.
+  - name: colorama
+    version: "0.4.6"
+    spdx: BSD-3-Clause
+    registry: https://pypi.org/simple
+    sha256:
+      - "08695f5cb7ed6e0531a20572697297273c47b8cae5a63ffc6d6ed5c201be6e44"
+      - "4f1d9991f5acc0ca119f9d443620b77f9d6b33703e51011c16baf57afb285fc6"

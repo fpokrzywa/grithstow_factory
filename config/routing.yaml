@@ -1,0 +1,18 @@
+# config/routing.yaml (orchestrator fills resolved models at start; tier changes only via an approved gate)
+# Checked 2026-11-24. Claude and Codex verified by live calls; Spark is NOT available.
+tiers:
+  T0: tools
+  T1: {provider: spark, code: qwen-coder, text: qwen-planner, status: unavailable}   # :30000 answers HTTP 401; optional in P1
+  T2: {claude: haiku, codex: gpt-6-luna}       # haiku = claude-haiku-5-5
+  T3: {claude: sonnet, codex: gpt-6.2-sol}     # sonnet = claude-sonnet-5-5; pass -m explicitly
+  T4: {claude: opus, codex: gpt-6.2-astra, codex_reasoning: high}   # opus = claude-opus-5-5
+roles:
+  orchestrator: {primary: T4/claude, fallback: T3/claude}
+  planner:      {primary: T4/claude, fallback: T4/codex}
+  builder:      {primary: T3/codex,  fallback: T3/claude, escalate: T4}
+  test_writer:  {primary: T1, before_P3: T2/claude, fallback: T2, escalate: T3}
+  small_fixes:  {primary: T1, before_P3: T2/claude, fallback: T2, escalate: T3}
+  reviewer:     {rule: other_vendor_than_builder, primary: T3, high_risk: T4}
+  qa_gate:      {decide: T0, report: T1, fallback_report: T2}
+  integrator:   {primary: T3/claude, fallback: T3/codex, escalate: T4}
+escalation: {retries_same_tier: 1, max_cheap_tier_attempts: 2, max_total_attempts: 4}

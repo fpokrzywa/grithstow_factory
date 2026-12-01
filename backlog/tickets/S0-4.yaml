@@ -1,0 +1,19 @@
+id: S0-4
+phase: P1
+epic: Worktree runner
+story: As the orchestrator, I want a git worktree per story on branch story/<id> with dependency caching
+  and cleanup, so that stories never share a checkout.
+acceptance_criteria:
+- Given two stories, when started, then each has its own worktree; on finish, the worktree is removed
+size: M
+points: 3
+depends_on:
+- S0-3
+touches:
+- src/grithstow/worktrees/
+- config/factory.yaml
+- tests/worktrees/
+risk: HIGH
+private: false
+role_hint: builder
+maturity: L1

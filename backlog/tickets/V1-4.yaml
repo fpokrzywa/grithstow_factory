@@ -1,0 +1,16 @@
+id: V1-4
+phase: P4
+epic: Best-of-N
+story: As Freddie, I want Codex cloud best-of-N on escalated or deadline stories, so that hard stories
+  get more attempts.
+acceptance_criteria:
+- Given an escalated ticket, when run, then N attempts are gated and the best passing one is kept
+size: M
+points: 3
+depends_on:
+- V0-4
+touches: []
+risk: null
+private: false
+role_hint: builder
+maturity: L2

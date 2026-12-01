@@ -1,0 +1,18 @@
+id: S0-7
+phase: P1
+epic: PR opener
+story: As Freddie, I want each story to open a draft PR with the ticket and a QA report stub, so that
+  every change arrives the same way.
+acceptance_criteria:
+- Given a finished build, when pushed, then one PR exists that links the ticket
+size: S
+points: 2
+depends_on:
+- S0-4
+touches:
+- src/grithstow/prs/
+- tests/prs/
+risk: MEDIUM
+private: false
+role_hint: builder
+maturity: L1

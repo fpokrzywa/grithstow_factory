@@ -1,0 +1,15 @@
+id: V3-8
+phase: P6
+epic: 'QA: prompt to site'
+story: As Freddie, I want an end-to-end test from prompt to a deployed L1 site, so that v3 is proven.
+acceptance_criteria:
+- Given a sample prompt, when run, then a deployed site passes smoke e2e
+size: M
+points: 3
+depends_on:
+- V3-7
+touches: []
+risk: null
+private: false
+role_hint: builder
+maturity: L1

@@ -1,0 +1,16 @@
+id: V0-6
+phase: P3
+epic: QA report
+story: 'As Freddie, I want a one-screen QA report comment: criteria checklist, tests added, scans, risk,
+  review-time estimate, so that I review a summary, not raw logs.'
+acceptance_criteria:
+- Given a gated PR, when finished, then the report comment matches the template
+size: S
+points: 2
+depends_on:
+- S0-9
+touches: []
+risk: null
+private: false
+role_hint: builder
+maturity: L1

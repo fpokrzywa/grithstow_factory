@@ -1,0 +1,16 @@
+id: V3-1
+phase: P6
+epic: Intake
+story: As Freddie, I want a chat prompt turned into a PRD and acceptance criteria, so that an app idea
+  becomes a plan.
+acceptance_criteria:
+- Given a prompt, when intake runs, then a PRD with criteria is produced for approval
+size: M
+points: 3
+depends_on:
+- V2-5
+touches: []
+risk: null
+private: false
+role_hint: builder
+maturity: L1

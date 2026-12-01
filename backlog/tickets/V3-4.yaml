@@ -1,0 +1,16 @@
+id: V3-4
+phase: P6
+epic: Auto backlog
+story: As Freddie, I want stories generated from the PRD into the same scheduler and gates, so that prompt-built
+  apps get the same QA as everything else.
+acceptance_criteria:
+- Given a PRD, when generated, then stories with criteria enter the backlog
+size: M
+points: 3
+depends_on:
+- V3-3
+touches: []
+risk: null
+private: false
+role_hint: builder
+maturity: L1

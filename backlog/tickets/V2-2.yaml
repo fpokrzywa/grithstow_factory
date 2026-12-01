@@ -1,0 +1,16 @@
+id: V2-2
+phase: P5
+epic: Multi-repo + budgets
+story: As Freddie, I want several repos at once with per-project budgets, so that one project can't starve
+  another.
+acceptance_criteria:
+- Given two projects, when one hits its budget, then only it pauses
+size: L
+points: 5
+depends_on:
+- V2-1
+touches: []
+risk: null
+private: false
+role_hint: builder
+maturity: L2

@@ -1,0 +1,37 @@
+id: S0-1
+phase: P1
+epic: Repo + conventions
+story: As Freddie, I want a private factory repo with AGENTS.md, CLAUDE.md, pyproject, CI (lint, types,
+  tests, gitleaks) and the forbidden-source denylist, so that the factory itself follows the same rules
+  it enforces.
+acceptance_criteria:
+- Given a commit importing a denylisted source or CC-BY-NC package, when CI runs, then it fails with the
+  rule named
+size: S
+points: 2
+depends_on: []
+touches:
+- pyproject.toml
+- uv.lock
+- .python-version
+- .gitignore
+- .gitattributes
+- README.md
+- .github/workflows/ci.yml
+- .github/pull_request_template.md
+- config/denylist.yaml
+- config/licenses.yaml
+- src/grithstow/__init__.py
+- src/grithstow/py.typed
+- src/grithstow/gates/
+- tools/gates/
+- tools/hooks/
+- tools/lanes/
+- tests/conftest.py
+- tests/gates/
+- tests/hooks/
+- tests/lanes/
+risk: HIGH
+private: false
+role_hint: builder
+maturity: L1

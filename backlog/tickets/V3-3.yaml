@@ -1,0 +1,16 @@
+id: V3-3
+phase: P6
+epic: Scaffolds
+story: As Freddie, I want deterministic templates (Next.js, Tailwind and shadcn; FastAPI; Postgres or
+  Supabase), so that every app starts from a solid base.
+acceptance_criteria:
+- Given a template choice, when scaffolded, then the app builds and passes L1 gates
+size: L
+points: 5
+depends_on:
+- V3-2
+touches: []
+risk: null
+private: false
+role_hint: builder
+maturity: L1

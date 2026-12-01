@@ -1,0 +1,16 @@
+id: V0-7
+phase: P3
+epic: Review queue
+story: As Freddie, I want a daily digest of PRs ranked by risk with estimated minutes and one-tap links,
+  so that my 10–20 hours go to what matters.
+acceptance_criteria:
+- Given a week of PRs, when the digest builds, then merge-ready, needs-decision and blocked lists appear
+size: M
+points: 3
+depends_on:
+- V0-6
+touches: []
+risk: null
+private: false
+role_hint: builder
+maturity: L1

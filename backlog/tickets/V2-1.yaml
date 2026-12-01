@@ -1,0 +1,16 @@
+id: V2-1
+phase: P5
+epic: Project profiles
+story: 'As Freddie, I want per-project profiles: checks, templates, policies, protected paths, denylists,
+  GPU leases, so that each app keeps its own rules.'
+acceptance_criteria:
+- Given two profiles, when stories run, then each uses its own rules
+size: L
+points: 5
+depends_on:
+- V1-7
+touches: []
+risk: null
+private: false
+role_hint: builder
+maturity: L2

@@ -1,0 +1,6 @@
+# config/spend.yaml (only Freddie edits approvals)
+ceiling:
+  extra_dollars_per_month: 0          # nothing beyond existing subscriptions until G3
+  pause_lane_at_plan_usage: 0.80
+approved_paid_services: []          # G3 only, e.g. {service, monthly_cap_usd, approved_on}
+approved_deploy_domains: []         # G3 / P6 only

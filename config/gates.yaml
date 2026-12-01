@@ -1,0 +1,7 @@
+profiles:
+  fpokrzywa/grithstow_factory:
+    boundary: false
+    product_ci: false
+  fpokrzywa/linnake:
+    boundary: true
+    product_ci: true

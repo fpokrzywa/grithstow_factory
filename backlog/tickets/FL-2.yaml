@@ -1,0 +1,18 @@
+id: FL-2
+phase: P2
+epic: Build first stories
+story: As Freddie, I want the factory to build Linnake 0a-1, 0a-2 and 0a-3 end to end in the Linnake repo,
+  so that the factory proves itself on real product work.
+acceptance_criteria:
+- Given the three tickets, when run, then three PRs pass every gate, carry a QA report and are merged
+  by me with no hand-written code
+size: S
+points: 2
+depends_on:
+- FL-1
+- S0-10
+touches: []
+risk: null
+private: false
+role_hint: builder
+maturity: L1

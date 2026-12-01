@@ -1,0 +1,18 @@
+id: S0-9
+phase: P1
+epic: Cross-model review
+story: As Freddie, I want a review step where a different vendor's model reviews the PR and posts a verdict
+  comment through the GitHub API, so that no model approves its own code.
+acceptance_criteria:
+- Given a Claude-built PR, when reviewed, then Codex posts the verdict, and the reverse
+size: M
+points: 3
+depends_on:
+- S0-8
+touches:
+- src/grithstow/review/
+- tests/review/
+risk: HIGH
+private: false
+role_hint: builder
+maturity: L1

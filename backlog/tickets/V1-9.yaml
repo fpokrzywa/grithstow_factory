@@ -1,0 +1,16 @@
+id: V1-9
+phase: P4
+epic: Story splitter
+story: As Freddie, I want oversized tickets split into sub-stories, not shrunk, so that scope is never
+  silently dropped.
+acceptance_criteria:
+- Given an XL ticket, when planned, then it becomes linked sub-stories with the same criteria coverage
+size: M
+points: 3
+depends_on:
+- V0-3
+touches: []
+risk: null
+private: false
+role_hint: builder
+maturity: L2

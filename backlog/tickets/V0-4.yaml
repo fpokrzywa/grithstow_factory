@@ -1,0 +1,17 @@
+id: V0-4
+phase: P3
+epic: Router
+story: 'As Freddie, I want local-first routing: default local, private stays local, M+ or contract/security
+  areas go to cloud, two local failures escalate, budget guard, so that speed and cost balance automatically.'
+acceptance_criteria:
+- Given each rule's trigger, when routed, then the expected lane is chosen and logged
+size: L
+points: 5
+depends_on:
+- V0-2
+- V0-3
+touches: []
+risk: null
+private: false
+role_hint: builder
+maturity: L1

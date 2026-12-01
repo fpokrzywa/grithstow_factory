@@ -1,0 +1,16 @@
+id: V2-7
+phase: P5
+epic: 'QA: second project'
+story: As Freddie, I want a second small project onboarded end to end, so that multi-project works for
+  real.
+acceptance_criteria:
+- Given a toy repo, when onboarded, then 3 stories merge through the factory
+size: S
+points: 2
+depends_on:
+- V2-5
+touches: []
+risk: null
+private: false
+role_hint: builder
+maturity: L2

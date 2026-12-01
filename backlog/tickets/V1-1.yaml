@@ -1,0 +1,16 @@
+id: V1-1
+phase: P4
+epic: Merge lane
+story: 'As Freddie, I want a serialized merge lane: rebase, fast checks, merge, next; batch 2–4 green
+  LOW PRs, so that parallel work merges cleanly without a paid merge queue.'
+acceptance_criteria:
+- Given 4 green LOW PRs, when merged, then main stays green after each
+size: L
+points: 5
+depends_on:
+- V0-3
+touches: []
+risk: null
+private: false
+role_hint: builder
+maturity: L2

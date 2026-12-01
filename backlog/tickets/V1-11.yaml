@@ -1,0 +1,16 @@
+id: V1-11
+phase: P4
+epic: L2 hardening
+story: As Freddie, I want dashboard auth, secret handling review and state backups, so that the factory
+  is safe to leave running unattended.
+acceptance_criteria:
+- Given the L2 list, when checked, then every item passes
+size: M
+points: 3
+depends_on:
+- V1-7
+touches: []
+risk: null
+private: false
+role_hint: builder
+maturity: L2
