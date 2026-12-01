@@ -176,7 +176,9 @@ def test_ac9_a_link_inside_a_cache_folder_is_a_violation(
     assert any(".ruff_cache" in item for item in result.violations), result.violations
 
 
-@pytest.mark.skipif(not NT, reason="case variants are the same folder on Windows only")
+# On Windows a case variant is the cache folder itself; elsewhere it is an ordinary
+# folder outside the touches. Either way it is a violation, so it runs everywhere
+# (the gate refuses skipped tests).
 @pytest.mark.parametrize("path", [".Ruff_Cache/x", "__PYCACHE__/x.pyc"])
 def test_ac9_a_case_variant_of_a_cache_name_is_a_violation(
     harness: Harness, path: str

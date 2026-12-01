@@ -8,11 +8,11 @@ What changed:
 - The reviewer now gets the factory's own gate results for the exact head it reviews (RV-fix).
 - A third barred source is held only as a SHA-256 digest in config/denylist.yaml; the forbidden-source gate, the weakening check and the review redaction match it by digest. AGENTS.md and the build prompts name 3C Publications LLC as the owner of Grithstow Factory and Linnake (NH-fix).
 
-Stories: 10/10 done (28/28 pts), plus fix stories R-fix, P1-fix, LR-fix, RG-fix, LV-fix, RV-fix, NH-fix. Blocked: none.
+Stories: 10/10 done (28/28 pts), plus fix stories R-fix, P1-fix, LR-fix, RG-fix, LV-fix, RV-fix, NH-fix, CI-fix. Blocked: none.
 Tests: Linux full suite at 0e1c3db (last code change; later commits are records only): 3,719 passed, 2 skipped, 4 failed. The 4 need uv, which the offline container lacks; they pass on Windows (decision 2026-11-25). Windows: regression 2 per folder 3,576 passed (one antivirus test fixed in RG-fix), then LV-fix, RV-fix and NH-fix changed folders all passed (NH-fix: canaries 27, review 80, forbidden source 29, digests 46, redaction 11, and every gates test file run one by one), except NH-N4, a timing test that also times out on the code before NH-fix when the machine is loaded. Coverage: per-file gate on every story (80% for new files, no drop); whole-suite % not measured.
-Gates: lint, types, secrets, licenses, forbidden-source: all green at b9e96ae against main (8a263b4); tests: green as above; GitHub CI not run yet (local-only until this gate).
+Gates: lint, types, secrets, licenses, forbidden-source: all green at b9e96ae against main (8a263b4); tests: green as above; GitHub CI, first run on this PR: lint, types, secrets, licenses and forbidden source green, tests 3,723 passed (the uv tests pass there) but 2 skipped, which the gate refuses; CI-fix makes that Windows-only test run on every platform.
 Accepted on Freddie's instruction of 2026-11-28: against the NH-fix base (0879f20) the forbidden-source gate reports eight denylist.weakened findings, "exemption 1 of 8 was added" to "exemption 8 of 8 was added". They are the 8 line exemptions re-hashed when the barred name left AGENTS.md, ORCHESTRATOR.md, the build prompts, QA_GATES and the word list (14 exemptions before, 8 now). Against main the gate is green (DECISIONS.md 2026-11-28).
-Cross-review: 17 merged stories reviewed by the other vendor. Open findings: 122, see docs/ISSUES.md. None blocks P1, with these to know:
+Cross-review: 17 merged stories reviewed by the other vendor. Open findings: 123, see docs/ISSUES.md. None blocks P1, with these to know:
 - Partly fixed, remainder deferred on Freddie's word: Y6, Y7, Z1-Z4 (gate-evasion edge cases; rest in Z5-Z10) and S4-1 (rest in S4-8, S4-9). These were accepted before the live runs.
 - Open, fails safe: S5-N6 (a host dying between its commit and clearing the before-state blocks the job).
 - Seen in test runs: LV-12 (two loop tests failed once each under load; seen again once in RV-fix; they pass in quiet reruns), RG-8 (a timed-out tests gate keeps no pytest output) and NH-N4 (a 100-file encoding test near its 300 s limit times out under load).
@@ -24,7 +24,7 @@ Exit criteria:
 - Canaries blocked (fake secret, CC-BY-NC dependency, barred-name import): PASS locally (tests/canaries 27/27 on Windows at ba99440, again at 5432290 after NH-fix); the red canary on GitHub is B13, after the push.
 - A killed run resumes: PASS, live run G (DECISIONS.md 2026-11-27): factory killed 30 s into a Codex build, the agent died with it, the restart stopped the orphan and rebuilt.
 - The run loop takes 3 dummy tickets to reviewed PRs with no human input: PASS, live run G: G-1 to G-3 approved by Claude, nobody touched the run.
-- CI green: PENDING, needs the push (B13, UB Ubuntu 24.04).
+- CI green: PENDING, the rerun after CI-fix on this PR (B13, UB Ubuntu 24.04).
 - Spend log exists: PASS, ledger/spend-P1.csv (187 rows).
 
 Routing (first pass, from the spend log):
