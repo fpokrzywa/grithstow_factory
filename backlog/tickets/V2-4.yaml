@@ -1,0 +1,16 @@
+id: V2-4
+phase: P5
+epic: Service
+story: As Freddie, I want the orchestrator as a systemd service on the Spark with an outside watchdog,
+  so that it runs 24/7 without a chat session.
+acceptance_criteria:
+- Given a reboot, when the Spark returns, then the service resumes and the watchdog reports
+size: M
+points: 3
+depends_on:
+- V2-2
+touches: []
+risk: null
+private: false
+role_hint: builder
+maturity: L2

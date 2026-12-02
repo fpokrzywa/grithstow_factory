@@ -1,0 +1,108 @@
+# CI for the factory repo. Every gate runs through tools/gates/run_all.sh and nothing
+# else. This file is HIGH risk: a diff that touches .github/ is named in the gate summary.
+#
+# Pins (checked on GitHub 2026-11-24): actions by full commit SHA; uv, the scanner binary
+# and its archive SHA-256 as env values below. Change them only after re-verifying.
+name: ci
+
+on:
+  pull_request:
+  push:
+    branches:
+      - "story/**"
+      - "phase/**"
+
+permissions:
+  contents: read
+
+# Every run step starts in privileged bash: plain bash would first run the file a
+# BASH_ENV variable names (see docs/contracts/gate-result.md). -e is the runner's own default.
+defaults:
+  run:
+    shell: bash -p -e {0}
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  gates:
+    runs-on: ubuntu-24.04
+    # The suite is several hundred runs of the gates (DECISIONS.md).
+    timeout-minutes: 60
+    env:
+      UV_VERSION: "0.11.15"
+      GITLEAKS_VERSION: "8.30.1"
+      GITLEAKS_SHA256: 551f6fc83ea457d62a0d98237cbad105af8d557003051f41f3e7ca7b3f2470eb
+    steps:
+      - name: Check out the repository (full history for the secret scan)
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Require pinned tools
+        run: |
+          missing=0
+          for name in UV_VERSION GITLEAKS_VERSION GITLEAKS_SHA256; do
+            value="$(printenv "$name")"
+            if [ -z "$value" ] || [ "$value" = "UNSET" ]; then
+              echo "::error::$name is not pinned in .github/workflows/ci.yml"
+              missing=1
+            fi
+          done
+          exit "$missing"
+
+      - name: Install uv (pinned)
+        run: |
+          set -eu
+          python3 -I -m venv "$RUNNER_TEMP/uv-venv"
+          "$RUNNER_TEMP/uv-venv/bin/python" -I -m pip install "uv==${UV_VERSION}"
+          echo "$RUNNER_TEMP/uv-venv/bin" >> "$GITHUB_PATH"
+
+      - name: Install the locked environment (outside the checkout)
+        env:
+          UV_PROJECT_ENVIRONMENT: ${{ runner.temp }}/venv
+        # --frozen installs what uv.lock records and leaves it as it is. A stale lock must
+        # reach the gates, which name the rule; uv's own check is the last step.
+        run: |
+          uv sync --frozen --python 3.12
+
+      - name: Install the scanner binary (pinned and checksum-verified)
+        run: |
+          set -eu
+          archive="gitleaks_${GITLEAKS_VERSION}_linux_x64.tar.gz"
+          url="https://github.com/gitleaks/gitleaks/releases/download/v${GITLEAKS_VERSION}/${archive}"
+          mkdir -p "$RUNNER_TEMP/scanner"
+          curl --fail --silent --show-error --location --output "$RUNNER_TEMP/$archive" "$url"
+          echo "${GITLEAKS_SHA256}  $RUNNER_TEMP/$archive" | sha256sum --check --strict -
+          tar -xzf "$RUNNER_TEMP/$archive" -C "$RUNNER_TEMP/scanner"
+          echo "$RUNNER_TEMP/scanner" >> "$GITHUB_PATH"
+
+      - name: Run the gates
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          HEAD_REF: ${{ github.head_ref || github.ref_name }}
+          GRITHSTOW_PYTHON: ${{ runner.temp }}/venv/bin/python
+          GRITHSTOW_STATE: ${{ runner.temp }}/grithstow-state
+        run: |
+          set -eu
+          story="${HEAD_REF#story/}"
+          bash -p tools/gates/run_all.sh "$GITHUB_WORKSPACE" --stage ci \
+            --out "$RUNNER_TEMP/gate-report.json" \
+            --story "$story" \
+            --project fpokrzywa/grithstow_factory \
+            ${BASE_SHA:+--base "$BASE_SHA"}
+
+      - name: Keep the gate report
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: gate-report
+          path: ${{ runner.temp }}/gate-report.json
+          if-no-files-found: warn
+
+      - name: Check that uv.lock is fresh (uv's own check)
+        if: always()
+        run: |
+          uv lock --check --python 3.12

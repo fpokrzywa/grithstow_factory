@@ -1,0 +1,16 @@
+id: V0-11
+phase: P3
+epic: Router benchmark
+story: As Freddie, I want SGLang benchmarks at concurrency 1, 4, 8 and 16 for both models, so that router
+  thresholds come from data.
+acceptance_criteria:
+- Given the bench run, when complete, then thresholds are written to config
+size: S
+points: 2
+depends_on:
+- V0-1
+touches: []
+risk: null
+private: false
+role_hint: builder
+maturity: L1

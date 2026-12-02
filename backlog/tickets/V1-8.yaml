@@ -1,0 +1,16 @@
+id: V1-8
+phase: P4
+epic: Conflict return
+story: As Freddie, I want merge conflicts sent back to the builder up to twice, so that conflicts rarely
+  reach me.
+acceptance_criteria:
+- Given a conflicting PR, when merging, then the builder gets the conflict and retries
+size: S
+points: 2
+depends_on:
+- V1-1
+touches: []
+risk: null
+private: false
+role_hint: builder
+maturity: L2

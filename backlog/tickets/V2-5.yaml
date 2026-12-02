@@ -1,0 +1,16 @@
+id: V2-5
+phase: P5
+epic: Onboarding
+story: As Freddie, I want a project onboarding flow (repo, profile, backlog import), so that a new app
+  starts in under a day.
+acceptance_criteria:
+- Given a new repo, when onboarded, then its first story runs the same day
+size: M
+points: 3
+depends_on:
+- V2-1
+touches: []
+risk: null
+private: false
+role_hint: builder
+maturity: L2

@@ -1,0 +1,15 @@
+id: V1-3
+phase: P4
+epic: Scoped re-review
+story: As Freddie, I want only failing reviewers rerun after a fix, so that rework rounds are cheaper.
+acceptance_criteria:
+- Given one failing reviewer, when fixed, then only that reviewer reruns
+size: S
+points: 2
+depends_on:
+- V1-2
+touches: []
+risk: null
+private: false
+role_hint: builder
+maturity: L2

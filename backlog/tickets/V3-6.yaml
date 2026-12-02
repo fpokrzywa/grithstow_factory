@@ -1,0 +1,16 @@
+id: V3-6
+phase: P6
+epic: Chat iteration
+story: As Freddie, I want each chat message to become a story or patch on the preview branch, so that
+  I can refine an app by talking.
+acceptance_criteria:
+- Given a change request, when sent, then a patch lands on the preview
+size: M
+points: 3
+depends_on:
+- V3-5
+touches: []
+risk: null
+private: false
+role_hint: builder
+maturity: L1

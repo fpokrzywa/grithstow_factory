@@ -1,0 +1,29 @@
+id: S0-8
+phase: P1
+epic: QA gate runner
+story: As Freddie, I want the factory to run gitleaks, the license allow-list and the forbidden-source
+  check on each worktree and to read the product repo's own CI status, so that nothing reaches review
+  that fails a gate.
+acceptance_criteria:
+- Given a planted secret, a CC-BY-NC dependency and a denylisted import, when gated, then each PR is blocked
+  with the reason
+- Given a build requirement with extras (Y2 in docs/reviews/S0-1b.md), when gated, then the packages the extras
+  bring in are license-checked or the gate blocks
+- Given a reviewed license override (Y3 in docs/reviews/S0-1b.md), when gated, then it applies only to the registry
+  and artifact that were reviewed
+size: L
+points: 5
+depends_on:
+- S0-7
+touches:
+- src/grithstow/gates/
+- config/gates.yaml
+- config/licenses.yaml
+- tools/gates/
+- tests/gates/
+- tests/canaries/
+- src/grithstow/prs/story.py
+risk: HIGH
+private: false
+role_hint: builder
+maturity: L1

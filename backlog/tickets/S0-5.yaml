@@ -1,0 +1,18 @@
+id: S0-5
+phase: P1
+epic: Claude adapter
+story: As the orchestrator, I want a Claude Code adapter (`claude -p`) that runs a ticket prompt in a
+  worktree with a timeout and saves the transcript, so that Claude Code can build stories headless.
+acceptance_criteria:
+- Given a ticket, when run, then commits land on the story branch and the transcript is stored
+size: S
+points: 2
+depends_on:
+- S0-4
+touches:
+- src/grithstow/agents/
+- tests/agents/
+risk: HIGH
+private: false
+role_hint: builder
+maturity: L1

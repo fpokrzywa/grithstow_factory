@@ -1,0 +1,17 @@
+id: V0-9
+phase: P3
+epic: Spark offline fallback
+story: As Freddie, I want 60-second health checks; when the Spark is down, non-private work goes to cloud
+  at reduced concurrency and private work queues, so that work continues safely.
+acceptance_criteria:
+- Given the Spark stopped, when a story is ready, then non-private work goes to cloud and private work
+  waits
+size: M
+points: 3
+depends_on:
+- V0-4
+touches: []
+risk: null
+private: false
+role_hint: builder
+maturity: L1

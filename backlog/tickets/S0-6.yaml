@@ -1,0 +1,18 @@
+id: S0-6
+phase: P1
+epic: Codex adapter
+story: As the orchestrator, I want a Codex adapter (`codex exec`) behind the same run(agent, worktree,
+  prompt) interface, so that builders are swappable.
+acceptance_criteria:
+- Given the same ticket, when run with Codex, then the result has the same shape as Claude's
+size: S
+points: 2
+depends_on:
+- S0-5
+touches:
+- src/grithstow/agents/
+- tests/agents/
+risk: HIGH
+private: false
+role_hint: builder
+maturity: L1

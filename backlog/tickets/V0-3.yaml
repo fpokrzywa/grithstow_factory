@@ -1,0 +1,17 @@
+id: V0-3
+phase: P3
+epic: Dependency scheduler
+story: As Freddie, I want a scheduler that releases every story whose parents are merged and whose touched
+  files don't overlap in-flight work, at concurrency 3–4, so that stories run in parallel without conflicts.
+acceptance_criteria:
+- Given 10 stories with overlaps, when scheduled, then no two overlapping stories run together and all
+  finish
+size: L
+points: 5
+depends_on:
+- FL-3
+touches: []
+risk: null
+private: false
+role_hint: builder
+maturity: L1

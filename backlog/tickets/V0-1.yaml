@@ -1,0 +1,16 @@
+id: V0-1
+phase: P3
+epic: Local models
+story: As the orchestrator, I want qwen-planner and qwen-coder served by SGLang on the Spark with health
+  endpoints, so that cheap and private work can run locally.
+acceptance_criteria:
+- Given the Spark, when started, then both models answer on the OpenAI-compatible endpoint
+size: S
+points: 2
+depends_on:
+- FL-3
+touches: []
+risk: null
+private: false
+role_hint: builder
+maturity: L1

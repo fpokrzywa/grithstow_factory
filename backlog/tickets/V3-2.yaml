@@ -1,0 +1,15 @@
+id: V3-2
+phase: P6
+epic: Mockups (L0)
+story: As Freddie, I want a sitemap and mockups for approval before code, so that I approve the look first.
+acceptance_criteria:
+- Given an approved PRD, when designed, then mockups are shown and approved or revised
+size: L
+points: 5
+depends_on:
+- V3-1
+touches: []
+risk: null
+private: false
+role_hint: builder
+maturity: L1

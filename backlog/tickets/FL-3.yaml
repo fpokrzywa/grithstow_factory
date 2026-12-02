@@ -1,0 +1,16 @@
+id: FL-3
+phase: P2
+epic: Baseline
+story: As Freddie, I want time, cost, rework rounds and my review minutes recorded for each first-light
+  story, so that later versions are judged against real numbers.
+acceptance_criteria:
+- Given the merged stories, when the retro runs, then a baseline table exists
+size: XS
+points: 1
+depends_on:
+- FL-2
+touches: []
+risk: null
+private: false
+role_hint: builder
+maturity: L1

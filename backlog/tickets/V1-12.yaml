@@ -1,0 +1,15 @@
+id: V1-12
+phase: P4
+epic: 'QA: chaos drills'
+story: As Freddie, I want kill-mid-run and Spark-offline drills, so that recovery is proven.
+acceptance_criteria:
+- Given a killed orchestrator, when restarted, then all jobs resume correctly
+size: M
+points: 3
+depends_on:
+- V1-11
+touches: []
+risk: null
+private: false
+role_hint: builder
+maturity: L2

@@ -1,0 +1,16 @@
+id: V3-7
+phase: P6
+epic: Deploy adapters
+story: As Freddie, I want deploy to Hostinger, Vercel or my own server with custom domain and DNS, only
+  after my approval, so that apps go live in one step.
+acceptance_criteria:
+- Given an approved L1 app, when deployed, then it serves on the custom domain
+size: L
+points: 5
+depends_on:
+- V3-5
+touches: []
+risk: null
+private: false
+role_hint: builder
+maturity: L1

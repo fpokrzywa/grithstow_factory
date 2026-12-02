@@ -1,0 +1,22 @@
+id: S0-10
+phase: P1
+epic: Run loop
+story: As Freddie, I want a single-lane loop that picks the next story whose dependencies are merged,
+  builds, gates, reviews and puts it in my queue, so that stories flow without me driving each step.
+acceptance_criteria:
+- Given three ready stories in order, when the loop runs, then each reaches my queue or is blocked with
+  a reason, one at a time
+size: M
+points: 3
+depends_on:
+- S0-9
+touches:
+- src/grithstow/loop/
+- src/grithstow/ledger.py
+- src/grithstow/__main__.py
+- tests/loop/
+- tests/e2e/
+risk: HIGH
+private: false
+role_hint: builder
+maturity: L1

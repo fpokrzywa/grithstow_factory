@@ -1,0 +1,16 @@
+id: V1-10
+phase: P4
+epic: Weekly dashboard
+story: As Freddie, I want a weekly throughput, cost and revert dashboard (static page or vibe-kanban),
+  so that I see if the factory is paying off.
+acceptance_criteria:
+- Given a week of runs, when built, then throughput, cost and revert rate show
+size: M
+points: 3
+depends_on:
+- V0-8
+touches: []
+risk: null
+private: false
+role_hint: builder
+maturity: L2

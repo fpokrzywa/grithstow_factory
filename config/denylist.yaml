@@ -1,0 +1,26 @@
+# config/denylist.yaml
+forbidden_sources: [SETH, FDE, truss_harness]
+forbidden_source_digests: [ded9c2181fd7ea468a7a7b1475defe90bb0fc0ca8d0f2096b0617465cea6568c]
+forbidden_licenses: [CC-BY-NC-*, CC-BY-NC-SA-*, CC-BY-NC-ND-*, "*NonCommercial*"]
+product_repos_no_factory_code: [fpokrzywa/linnake]
+read_only_repos: [fpokrzywa/modelforge]
+
+# Exempt lines (docs/contracts/forbidden-source-scan.md): one entry exempts one line,
+# found by the SHA-256 of its text (trailing whitespace removed) at that exact path. Only Freddie changes this list.
+exemptions:
+  - path: AGENTS.md
+    sha256: bc97385fb3afc07b3b396c81e9bff4c4f76ab7001073d270c4929f1a9b29ce2d
+  - path: ORCHESTRATOR.md
+    sha256: ce280c1dcc2a63649b5eb7493d13ed2fc1baadb10505c1abc240cdfce30c3880
+  - path: config/denylist.yaml
+    sha256: e04ee199aa702305718a20a027b1a8a389d0615365afd4c98c850bcd759630a9
+  - path: docs/QA_GATES.md
+    sha256: 652e3e07cb1cc06c536df7077f9265856291f9e677ad63557b1108e65adc4ce8
+  - path: docs/build/Grithstow_Build_Prompts.md
+    sha256: ce280c1dcc2a63649b5eb7493d13ed2fc1baadb10505c1abc240cdfce30c3880
+  - path: docs/build/Grithstow_Build_Prompts.md
+    sha256: bc97385fb3afc07b3b396c81e9bff4c4f76ab7001073d270c4929f1a9b29ce2d
+  - path: docs/build/Grithstow_Build_Prompts.md
+    sha256: e04ee199aa702305718a20a027b1a8a389d0615365afd4c98c850bcd759630a9
+  - path: docs/build/Grithstow_Build_Prompts.md
+    sha256: 652e3e07cb1cc06c536df7077f9265856291f9e677ad63557b1108e65adc4ce8

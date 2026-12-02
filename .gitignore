@@ -1,0 +1,31 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+.venv/
+venv/
+
+# Tool caches
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.pyright/
+.coverage
+.coverage.*
+coverage.json
+coverage.xml
+htmlcov/
+
+# Local environment and secrets: credentials come from the environment or the OS keychain only
+.env
+.env.*
+*.pem
+*.key
+
+# Local agent and editor state
+.remember/
+.idea/
+.vscode/
+*.log

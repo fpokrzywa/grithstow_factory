@@ -1,0 +1,16 @@
+id: V0-12
+phase: P3
+epic: 'QA: self-tests'
+story: As Freddie, I want property tests for the scheduler and state machine plus adapter fakes, so that
+  the factory's own bugs are caught by agents.
+acceptance_criteria:
+- Given random story graphs, when scheduled, then no overlap or deadlock occurs
+size: M
+points: 3
+depends_on:
+- V0-3
+touches: []
+risk: null
+private: false
+role_hint: builder
+maturity: L1

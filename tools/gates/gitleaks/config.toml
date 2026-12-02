@@ -1,0 +1,7 @@
+# gitleaks config for the factory gates (policy: the running factory, not the tree under test).
+# No path is excluded here: the gate leaves local tool state out of the scan itself, and
+# only where it is untracked (LOCAL_STATE in src/grithstow/gates/checkout.py).
+title = "grithstow gates"
+
+[extend]
+useDefault = true

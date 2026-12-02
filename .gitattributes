@@ -1,0 +1,11 @@
+# Every text file is LF on every platform. autocrlf is on for the Windows host and
+# would otherwise break the shell scripts.
+* text=auto eol=lf
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.gif binary
+*.ico binary
+*.pdf binary
+*.zip binary
+*.gz binary

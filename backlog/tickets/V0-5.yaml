@@ -1,0 +1,16 @@
+id: V0-5
+phase: P3
+epic: Parallel test-writer
+story: As Freddie, I want a different model writing tests from criteria in parallel with the builder,
+  so that tests aren't written by the code's author.
+acceptance_criteria:
+- Given a ticket, when built, then tests and code come from different models in separate commits
+size: M
+points: 3
+depends_on:
+- V0-3
+touches: []
+risk: null
+private: false
+role_hint: builder
+maturity: L1

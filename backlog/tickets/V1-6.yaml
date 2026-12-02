@@ -1,0 +1,16 @@
+id: V1-6
+phase: P4
+epic: e2e template
+story: As Freddie, I want a Playwright e2e job with screenshots in the QA report, so that UI changes come
+  with evidence.
+acceptance_criteria:
+- Given a UI PR, when gated, then screenshots attach
+size: M
+points: 3
+depends_on:
+- V0-6
+touches: []
+risk: null
+private: false
+role_hint: builder
+maturity: L2

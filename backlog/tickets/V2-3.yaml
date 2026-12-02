@@ -1,0 +1,16 @@
+id: V2-3
+phase: P5
+epic: GitHub App
+story: As Freddie, I want a GitHub App identity with least-privilege permissions per repo, so that agents
+  don't use personal tokens.
+acceptance_criteria:
+- Given the app, when installed, then it can open PRs but not merge protected branches or change settings
+size: M
+points: 3
+depends_on:
+- V2-1
+touches: []
+risk: null
+private: false
+role_hint: builder
+maturity: L2
