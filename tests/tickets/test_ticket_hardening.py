@@ -70,14 +70,29 @@ def test_touches_inside_the_repository_are_accepted(tmp_path: Path, touch: str) 
 def test_csv_points_must_be_plain_ascii_digits(tmp_path: Path, points: str) -> None:
     path = tmp_path / "backlog.csv"
     columns = [
-        "ID", "Phase", "Epic", "Story", "Acceptance Criteria", "Size", "Points",
-        "Depends On", "Agent", "Maturity",
-    ]  # fmt: skip
+        "ID",
+        "Phase",
+        "Epic",
+        "Story",
+        "Acceptance Criteria",
+        "Size",
+        "Points",
+        "Depends On",
+        "Agent",
+        "Maturity",
+    ]
     row = {
-        "ID": "S1-1", "Phase": "P1", "Epic": "E", "Story": "S",
-        "Acceptance Criteria": "Given a thing, then it works", "Size": "S",
-        "Points": points, "Depends On": "", "Agent": "", "Maturity": "L1",
-    }  # fmt: skip
+        "ID": "S1-1",
+        "Phase": "P1",
+        "Epic": "E",
+        "Story": "S",
+        "Acceptance Criteria": "Given a thing, then it works",
+        "Size": "S",
+        "Points": points,
+        "Depends On": "",
+        "Agent": "",
+        "Maturity": "L1",
+    }
     with path.open("w", encoding="utf-8", newline="") as handle:
         writer = csv.DictWriter(handle, fieldnames=columns)
         writer.writeheader()
