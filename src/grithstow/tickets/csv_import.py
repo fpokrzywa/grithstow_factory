@@ -1,8 +1,11 @@
 import csv
+import re
 from pathlib import Path
 
 from .model import Flag, ImportReport, RowError, Size, Ticket, TicketError
 from .validation import dependency_errors, read_ticket
+
+_DIGITS = re.compile(r"[0-9]+")
 
 
 def _cells(value: str) -> list[str]:
@@ -10,11 +13,11 @@ def _cells(value: str) -> list[str]:
 
 
 def _read_row(row: dict[str, str], path: Path, phase_column: str) -> Ticket:
-    points = row.get("Points", "")
-    try:
-        points_value = int(points)
-    except ValueError:
-        raise TicketError(path, "points", "expected integer points") from None
+    points = row.get("Points", "").strip()
+    # int() would also take "+3", "3_0" and non-ASCII digits.
+    if not _DIGITS.fullmatch(points):
+        raise TicketError(path, "points", "expected integer points")
+    points_value = int(points)
     private = row.get("Private", "").lower()
     if private not in ("", "true", "false"):
         raise TicketError(path, "private", "expected true or false")

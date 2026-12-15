@@ -6,7 +6,16 @@ from typing import cast
 from .model import POINTS, Risk, Size, Ticket, TicketError
 
 _ID = re.compile(r"[A-Za-z0-9]+(?:\.[A-Za-z0-9]+)*-[0-9]+")
+_DRIVE = re.compile(r"[A-Za-z]:")
 _DEVICE = re.compile(r"CON|PRN|AUX|NUL|COM[1-9]|LPT[1-9]", re.IGNORECASE)
+
+
+def _is_repo_relative(touch: str) -> bool:
+    """True for a path that stays inside the repository: no root, drive or `..`."""
+    normal = touch.replace("\\", "/")
+    if normal.startswith("/") or _DRIVE.match(normal):
+        return False
+    return ".." not in normal.split("/")
 
 
 def check_id(value: str, path: Path, field: str) -> None:
@@ -59,6 +68,10 @@ def read_ticket(data: object, path: Path) -> Ticket:
     touches = strings("touches", [])
     if any(any(char in touch for char in "*?[]\x00") for touch in touches):
         raise TicketError(path, "touches", "expected paths without globs")
+    if not all(_is_repo_relative(touch) for touch in touches):
+        raise TicketError(
+            path, "touches", "expected paths relative to the repository root"
+        )
     risk = None
     if record.get("risk") is not None:
         risk_name = string("risk")
