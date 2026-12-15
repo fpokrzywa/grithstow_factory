@@ -66,8 +66,8 @@ Kinds: *fix now* stops its ticket; *before P1 gate*; *P1 gate* is proved at the 
 | S5-N5 | S0-5 | CLI options to consider: --restricted, --no-session-persistence | Claude review | later: before the live run | yes (b592f6b, merged c0d8a3f) | yes | Claude runs with --restricted and --no-session-persistence; a read outside the worktree is denied live; Claude approved | not run |
 | S2-N1 | S0-2 | Folder load returns tickets by file name, not in saved order | Claude review | later | no | no | open | not run |
 | S2-N2 | S0-2 | A save path ending in .yml becomes a folder | Claude review | later | no | no | open | not run |
-| S2-N3 | S0-2 | touches accept absolute or `..` paths | Claude review | later | no | no | open | not run |
-| S2-N4 | S0-2 | int() accepts +3, 3_0 and Unicode digits | Claude review | later | no | no | open | not run |
+| S2-N3 | S0-2 | touches accept absolute or `..` paths | Claude review | later | yes (PR on claude/project-thread-oy50wh) | yes | pass: tests/tickets/test_ticket_hardening.py | not run |
+| S2-N4 | S0-2 | int() accepts +3, 3_0 and Unicode digits | Claude review | later | yes (PR on claude/project-thread-oy50wh) | yes | pass: tests/tickets/test_ticket_hardening.py | not run |
 | S2-N5 | S0-2 | Only the first error per CSV row is reported | Claude review | later | no | no | open | not run |
 | S2-N6 | S0-2 | A folder save is not atomic as a whole | Claude review | later | no | no | open | not run |
 | S2-N7 | S0-2 | 15 re-export blocks (cosmetic) | Claude review | later | no | no | open | not run |
